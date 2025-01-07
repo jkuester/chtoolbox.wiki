@@ -10,7 +10,7 @@ You can also get more detailed help information for each of the various sub-comm
 chtx db ls --help
 ```
 
-## Manage local CHT instance(s)
+## Manage CHT instance
 
 _Requires Docker and Docker Compose_
 
