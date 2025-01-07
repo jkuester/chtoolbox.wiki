@@ -34,3 +34,11 @@ To upgrade your local installation of CHToolbox to the latest version, simply re
 ```shell
 npm i -g git+https://github.com/jkuester/chtoolbox.git
 ```
+
+## Uninstall
+
+CHToolbox can be completely removed by running:
+
+```shell
+npm r -g chtoolbox
+```
