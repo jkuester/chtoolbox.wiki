@@ -1,7 +1,8 @@
 CHToolbox is a command-line utility for development and testing of the [Community Health Toolkit](https://communityhealthtoolkit.org/). The goal is to provide a platform that makes it easy to create and share utility scripts.
 
-
 CHToolbox is not intended to be used with production data/instances. The [cht-conf](https://github.com/medic/cht-conf) utility provides functionality targeted at the needs of production instances.
+
+Check the [usage instructions](https://github.com/jkuester/chtoolbox/wiki/Usage) for details on what kinds of things are supported by CHToolbox.
 
 ## Install
 
