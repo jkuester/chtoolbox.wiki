@@ -3,7 +3,7 @@ CHToolbox is a command-line utility for development and testing of the [Communit
 
 CHToolbox is not intended to be used with production data/instances. The [cht-conf](https://github.com/medic/cht-conf) utility provides functionality targeted at the needs of production instances.
 
-## Installation
+## Install
 
 To globally install the app run:
 
@@ -27,7 +27,7 @@ The `npx` command can be used to run one-off chtx commands without installing an
 npx -y git+https://github.com/jkuester/chtoolbox.git --help
 ```
 
-## Upgrade CHToolbox
+## Upgrade
 
 To upgrade your local installation of CHToolbox to the latest version, simply re-execute the installation command:
 
