@@ -10,6 +10,18 @@ You can also get more detailed help information for each of the various sub-comm
 chtx db ls --help
 ```
 
+## Specifying the target CHT instance
+
+Most CHToolbox commands are targeting a particular CHT instance. The instance URL (including the admin username:password) must be specified when running these commands.
+
+You can use the `--url` flag to specify the URL for a particular command:
+
+```shell
+ chtx --url https://medic:password@192-168-1-34.local-ip.medicmobile.org:37691
+```
+
+If no `--url` flag is provided, CHToolbox will try to use the value of the `COUCH_URL` environment variable.
+
 ## Manage CHT instance
 
 _Requires Docker and Docker Compose_
@@ -64,7 +76,13 @@ chtx instance rm my_first_instance my_second_instance
 
 ### Upgrading a CHT instance
 
-CHToolbox can also upgrade any CHT instance directly from the command line.  
+CHToolbox can also upgrade any CHT instance directly from the command line. The command will trigger the upgrade via REST calls to the CHT api server (the same calls made when an upgrade is triggered via the Admin app).
+
+_(The `--stage` and `--complete` flags can be used if you do not want to immediately deploy the upgrade.)_
+
+```shell
+chtx upgrade -f 4.15.0
+```
 
 ## Monitor a CHT instance
 
