@@ -26,3 +26,11 @@ The `npx` command can be used to run one-off chtx commands without installing an
 ```shell
 npx -y git+https://github.com/jkuester/chtoolbox.git --help
 ```
+
+## Upgrade CHToolbox
+
+To upgrade your local installation of CHToolbox to the latest version, simply re-execute the installation command:
+
+```shell
+npm i -g git+https://github.com/jkuester/chtoolbox.git
+```
