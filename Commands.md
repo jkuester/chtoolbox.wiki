@@ -9,3 +9,13 @@ You can also get more detailed help information for each of the various sub-comm
 ```shell
 chtx db ls --help
 ```
+
+## `instance`
+
+Manage CHT instances.
+
+### `create`
+
+_Requires Docker and Docker Compose_
+
+Create (and start) a new local CHT instance.
