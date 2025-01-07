@@ -22,7 +22,7 @@ Both CHToolbox and the docker-helper script use the official docker compose conf
   - The flip-side, though, is that CHToolbox currently does not have any support for specifying the details of a new CHT instance (e.g. via a .env file).
 - Completely destroying an instance deployed with `chtx instance` is more convenient since you do not need `sudo` to remove the locally mapped volume data. All the data for the CHT instance is stored in a named volume. So, Docker can completely remove the data without any need for additional cleanup of data in the filesystem.
 
-### Example usage
+### Local usage
 
 Check for any existing instances deployed with CHToolbox:
 
@@ -61,6 +61,10 @@ Finally, once you are done with your instance, you can totally remove it (includ
 ```shell
 chtx instance rm my_first_instance my_second_instance
 ```
+
+### Upgrading a CHT instance
+
+CHToolbox can also upgrade any CHT instance directly from the command line.  
 
 ## Monitor a CHT instance
 
