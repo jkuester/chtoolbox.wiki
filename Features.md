@@ -18,9 +18,11 @@ The `chtx instance` commands can be used to deploy and maintain local CHT instan
 
 Both CHToolbox and the docker-helper script use the official docker compose configuration to deploy a local CHT instance complete with "valid" SSL certs from [local-ip.medicmobile.org](https://local-ip.medicmobile.org/). The differences between the two scripts are minor and include:
 
-- Running `chtx instance` commands can be done from a terminal in any directory since you do not have to reference a .env file. All you need is the name key for the instance (which can be discovered via the `chtx instance ls` command).
-  - The flip-side, though, is that CHToolbox currently does not have any support for specifying the details of a CHT instance (e.g. via a .env file).
-- Completely destroying an instance deployed with `chtx instance` is more convenient since you do not need `sudo` to remove the locally mapped volume data. All the data for the CHT instance is stored in a named volume. So Docker can completely remove the data without any need for additional cleanup of data in the filesystem.
+- Running `chtx instance` commands can be done from a terminal in any directory since you do not have to reference a .env file.
+  - The flip-side, though, is that CHToolbox currently does not have any support for specifying the details of a new CHT instance (e.g. via a .env file).
+- Completely destroying an instance deployed with `chtx instance` is more convenient since you do not need `sudo` to remove the locally mapped volume data. All the data for the CHT instance is stored in a named volume. So, Docker can completely remove the data without any need for additional cleanup of data in the filesystem.
+
+### Example usage
 
 Check for any existing instances deployed with CHToolbox:
 
@@ -36,16 +38,28 @@ _(when no version number is provided, the latest build of the `master` branch wi
 chtx instance create my_first_instance
 ```
 
-Once the instance has started, the username/password will be printed to the console along with the `local-ip` URL. At this point you can access the CHT app via your browser and use cht-conf to deploy your custom configuration to the instance.
-
-The CHT instance will continue running. If you restart your host machine the CHT instance will automatically restart. 
-
 Additional CHT instances can be run at the same time by re-running the `create` command with different project names.
 
 _(Use the `-v` flag to specify a particular CHT version to deploy)_
 
 ```shell
 chtx instance create -v 4.14.0 my_second_instance
+```
+
+Once the instance has started, the username/password will be printed to the console along with the `local-ip` URL. At this point you can access the CHT app via your browser and use cht-conf to deploy your custom configuration to the instance.
+
+The CHT instance will continue running. If you restart your host machine the CHT instance will automatically restart. 
+
+When not using the CHT instance, you can stop it (without losing any data):
+
+```shell
+chtx instance stop my_second_instance
+```
+
+Finally, once you are done with your instance, you can totally remove it (including all the data):
+
+```shell
+chtx instance rm my_first_instance my_second_instance
 ```
 
 ## Debug logging
