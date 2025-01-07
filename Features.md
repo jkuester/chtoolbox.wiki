@@ -1,4 +1,4 @@
-Check the help documentation included with your CHToolbox installation for the most up-to-date information regarding the various commands/features of CHToolbox. This documentation here highlights some example workflows that can be achieved using these commands.
+This documentation highlights some example workflows that can be achieved using CHToolbox. Check the help documentation included with your CHToolbox installation for the most complete and up-to-date information regarding the various commands/features of CHToolbox.
 
 ```shell
 chtx --help
