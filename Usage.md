@@ -24,6 +24,8 @@ If no `--url` flag is provided, CHToolbox will try to use the value of the `COUC
 
 ## Manage CHT instance
 
+### Local usage
+
 _Requires Docker and Docker Compose_
 
 The `chtx instance` commands can be used to deploy and maintain local CHT instances (similar to the [docker-helper script](https://docs.communityhealthtoolkit.org/hosting/4.x/app-developer/#cht-docker-helper-for-4x)).
@@ -34,13 +36,13 @@ Both CHToolbox and the docker-helper script use the official docker compose conf
   - The flip-side, though, is that CHToolbox currently does not have any support for specifying the details of a new CHT instance (e.g. via a .env file).
 - Completely destroying an instance deployed with `chtx instance` is more convenient since you do not need `sudo` to remove the locally mapped volume data. All the data for the CHT instance is stored in a named volume. So, Docker can completely remove the data without any need for additional cleanup of data in the filesystem.
 
-### Local usage
-
 Check for any existing instances deployed with CHToolbox:
 
 ```shell
 chtx instance ls
 ```
+
+When a new local CHT instance is created, it is configured with valid SSL certs from `local-ip.medicmobile.org`. The `chtx instance set-ssl` command can be used to set different SSL certificates.
 
 Deploy a new instance named `my_first_instance`:
 
