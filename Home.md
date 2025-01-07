@@ -5,6 +5,8 @@ CHToolbox is not intended to be used with production data/instances. The [cht-co
 
 ## Install
 
+_(Note that some features, such as maintaining local CHT instances, require Docker and Docker Compose to also be installed.)_
+
 To globally install the app run:
 
 ```shell
