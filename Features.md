@@ -104,19 +104,25 @@ chtx db rm test1
 
 ## Manage documents
 
+### Generate
+
 Generate documents using [test-data-generator](https://github.com/medic/test-data-generator) scripts:
 
 ```shell
 chtx doc generate <designScriptPath>
 ```
 
+### Replicate
+
 Replicate documents from one Couch data base to another: 
 
-_(Set the `-f` flag to display real-time progress of the replication. Set `--all` to also replicate design documents.
+_(Set the `-f` flag to display real-time progress of the replication. Set `--all` to also replicate design documents.)_
 
 ```shell
 chtx doc replicate -f medic test1
 ```
+
+### Purge
 
 CHToolbox can also purge documents from a database. This operation is inefficient with large numbers of docs. When possible, simply delete and recreate the database. The results of a purge operation will NOT be replicated to client dbs, so any currently logged in users should be logged out and have their cache cleared to force a re-sync after purging.
 
