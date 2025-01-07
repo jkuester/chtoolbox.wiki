@@ -22,3 +22,32 @@ Both CHToolbox and the docker-helper script use the official docker compose conf
   - The flip-side, though, is that CHToolbox currently does not have any support for specifying the details of a CHT instance (e.g. via a .env file).
 - Completely destroying an instance deployed with `chtx instance` is more convenient since you do not need `sudo` to remove the locally mapped volume data. All the data for the CHT instance is stored in a named volume. So Docker can completely remove the data without any need for additional cleanup of data in the filesystem.
 
+Check for any existing instances deployed with CHToolbox:
+
+```shell
+chtx instance ls
+```
+
+Deploy a new instance named `my_first_instance`:
+
+_(when no version number is provided, the latest build of the `master` branch will be used. This may contain unreleased functionality.)_
+
+```shell
+chtx instance create my_first_instance
+```
+
+Once the instance has started, the username/password will be printed to the console along with the `local-ip` URL. At this point you can access the CHT app via your browser and use cht-conf to deploy your custom configuration to the instance.
+
+The CHT instance will continue running. If you restart your host machine the CHT instance will automatically restart. 
+
+Additional CHT instances can be run at the same time by re-running the `create` command with different project names.
+
+_(Use the `-v` flag to specify a particular CHT version to deploy)_
+
+```shell
+chtx instance create -v 4.14.0 my_second_instance
+```
+
+## Debug logging
+
+For many commands, including the `--log-level debug` flag will result in additional logs being printed to the console. This can be helpful when troubleshooting.
