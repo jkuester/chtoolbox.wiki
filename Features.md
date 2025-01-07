@@ -10,7 +10,7 @@ You can also get more detailed help information for each of the various sub-comm
 chtx db ls --help
 ```
 
-## Managing local CHT instance(s)
+## Manage local CHT instance(s)
 
 _Requires Docker and Docker Compose_
 
@@ -61,6 +61,20 @@ Finally, once you are done with your instance, you can totally remove it (includ
 ```shell
 chtx instance rm my_first_instance my_second_instance
 ```
+
+## Monitor a CHT instance
+
+### Active tasks
+
+You can display the active tasks running on an instance's Couch database: 
+
+_(Use the `-f` flag to "follow" the active tasks and continue displaying changes in the terminal.)_
+
+```shell
+chtx active-tasks -f
+```
+
+
 
 ## Debug logging
 
