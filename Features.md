@@ -82,6 +82,66 @@ CHToolbox can collect a large amount of low-level metrics (currently focused on 
 chtx monitor
 ```
 
+## Manage Couch databases
+
+List all the current Couch databases for a given CHT instance:
+
+```shell
+chtx db ls
+```
+
+Create a new database:
+
+```shell
+chtx db create test1
+```
+
+Remove a database:
+
+```shell
+chtx db rm test1
+```
+
+## Manage documents
+
+Generate documents using [test-data-generator](https://github.com/medic/test-data-generator) scripts:
+
+```shell
+chtx doc generate <designScriptPath>
+```
+
+Replicate documents from one Couch data base to another: 
+
+_(Set the `-f` flag to display real-time progress of the replication. Set `--all` to also replicate design documents.
+
+```shell
+chtx doc replicate -f medic test1
+```
+
+CHToolbox can also purge documents from a database. This operation is inefficient with large numbers of docs. When possible, simply delete and recreate the database. The results of a purge operation will NOT be replicated to client dbs, so any currently logged in users should be logged out and have their cache cleared to force a re-sync after purging.
+
+(Note that some of the features around filtering which docs to purge rely on Couch views that are only present in the `medic` database.)
+
+Purging all docs (including design docs):
+
+```shell
+chtx doc purge --all
+```
+
+Purging contacts of a specific type:
+
+```shell
+chtx doc purge --contacts health_center medic
+```
+
+Purging just report docs (the contact hierarchy is left intact):
+
+_(You can also include the `--since` and/or `--before` options to further scope which reports should be purged.)_
+
+```shell
+chtx doc purge --reports medic
+```
+
 ## Debug logging
 
 For many commands, including the `--log-level debug` flag will result in additional logs being printed to the console. This can be helpful when troubleshooting.
