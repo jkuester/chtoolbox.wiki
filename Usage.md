@@ -30,7 +30,7 @@ _Requires Docker and Docker Compose_
 
 The `chtx instance` commands can be used to deploy and maintain local CHT instances (similar to the [docker-helper script](https://docs.communityhealthtoolkit.org/hosting/4.x/app-developer/#cht-docker-helper-for-4x)).
 
-Both CHToolbox and the docker-helper script use the official docker compose configuration to deploy a local CHT instance complete with "valid" SSL certs from [local-ip.medicmobile.org](https://local-ip.medicmobile.org/). The differences between the two scripts are minor and include:
+Both CHToolbox and the docker-helper script use the official docker compose configuration to deploy a local CHT instance complete with valid SSL certs from [local-ip.medicmobile.org](https://local-ip.medicmobile.org/). The differences between the two scripts are minor and include:
 
 - Running `chtx instance` commands can be done from a terminal in any directory since you do not have to reference a .env file.
   - The flip-side, though, is that CHToolbox currently does not have any support for specifying the details of a new CHT instance (e.g. via a .env file).
