@@ -74,7 +74,13 @@ _(Use the `-f` flag to "follow" the active tasks and continue displaying changes
 chtx active-tasks -f
 ```
 
+### Storage metrics
 
+CHToolbox can collect a large amount of low-level metrics (currently focused on storage consumption) as CSV data. This can be useful for bench-marking various performance sensitive operations when doing testing/development. Consider using [cht-watchdog](https://github.com/medic/cht-watchdog) for more long-term monitoring and alerting. 
+
+```shell
+chtx monitor
+```
 
 ## Debug logging
 
