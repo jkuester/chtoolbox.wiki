@@ -67,7 +67,7 @@ Services are inputs that do not have to be explicitly passed in as a parameter w
   - The `EnvironmentService` provides access to data used throughout the app.
 - Something SHOULD be a service if its functionality requires separate implementations for different environments.
   - The `LocalDiskUsageService` _could_ have separate implementations depending on which OS is being used.
-- Something SHOULD be a service when it is encapsulating a full non-trivial workflow (e.g. the kind of thing you would call a traditional "service"). In the context of CHToolbox, `command` code should typically just be executing workflows modeled as services.
+- Something SHOULD be a service when it is encapsulating a full non-trivial workflow (e.g. the kind of thing you would call a traditional "service"). In the context of CHToolbox, `command` code should typically just be executing workflows modeled as services. If you have a lot of logic in a command, you should consider modeling the workflow as a service.
   - The `CompactService` handles making all the underlying Couch calls needed for the various compaction workflows. 
 - Something CAN be a service if it is encapsulating multiple _other_ services. It is okay to depend on multiple services without wrapping the functionality in a service, but especially if it is a common pattern, it could simplify things to make it a service.
   - The `ChtClientService` wraps calls to the `HttpClient` and the `EnvironmentService`.
