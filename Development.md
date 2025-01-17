@@ -57,6 +57,39 @@ Note that currently, the code in `src/commands` is not covered by automated test
 
 The `test` script will automatically evaluate the code coverage of the tests. If the tests do not fully exercise the implementation code, the script will fail. For more details about the current code coverage, you can view the HTML report in `./.nyc_output/reports`.
 
+### Mocking/stubbing
+
+The unit tests can use the `sinon` sandbox in [utils/base.ts](https://github.com/jkuester/chtoolbox/blob/main/test/utils/base.ts) to create persistent stubs that will be reset between each test.
+
+There are two types of dependencies in CHToolbox code that each require a specific approach when injecting stubs for unit testing. 
+
+#### Effect services
+
+Effect services can be stubbed by providing a mock implementation of the service in the `run` wrapper function for those tests. For example, the `run` function for the [WarmViewsService tests](https://github.com/jkuester/chtoolbox/blob/44e09b08932eae8d522589f2b127260d533c3ca6/test/services/warm-views.spec.ts#L23) provides a mock implementation of the `ChtClientService`:
+
+```ts
+const run = WarmViewsService.Default.pipe(
+  Layer.provide(Layer.succeed(ChtClientService, {} as unknown as ChtClientService)),
+  genWithLayer,
+);
+```
+
+#### ES Modules
+
+The other type of dependency to mock is simply the normal ES Modules representing other CHToolbox source files or external dependencies.
+
+To effectively stub these modules, we use [esmock](https://github.com/iambumblehead/esmock) to actually load the code that we want to test. As a part of the `esmock` call, we can provide mock implementations for specific modules. (We use `sinon` for actually creating the test stubs, and `esmock` injects the stubs when loading the module to test.)
+
+```ts
+const {
+  getAllDbsInfo,
+  getDbNames,
+  getDbsInfoByName
+} = await esmock<typeof DbsInfoLibs>('../../../src/libs/couch/dbs-info.js', {
+  '@effect/platform': { HttpClientRequest: mockHttpRequest }
+});
+```
+
 ## Design considerations
 
 ### When should something be an Effect service?
