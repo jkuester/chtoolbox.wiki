@@ -175,3 +175,21 @@ chtx doc purge --reports medic
 ## Debug logging
 
 For many commands, including the `--log-level debug` flag will result in additional logs being printed to the console. This can be helpful when troubleshooting.
+
+## Integrating with other workflows
+
+### Getting authenticated URL for local instance
+
+When working with locally deployed CHT instances, it is common to use [cht-conf](https://github.com/medic/cht-conf) to push config changes. You must specify the authenticated CHT URL in each cht-conf command. The `chtx instance ls` command helps make this easier by actually returning the authenticated URL when you specify your target instance name:
+
+```shell
+chtx instance ls test1
+# Prints
+https://medic:password@192-168-1-34.local-ip.medicmobile.org:42077
+```
+
+This can then be embedded in your cht-conf command using standard command substitution:
+
+```shell
+cht --url $(chtx instance ls test1) upload-app-settings
+```
