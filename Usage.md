@@ -138,12 +138,30 @@ chtx doc generate <designScriptPath>
 
 ### Replicate
 
-Replicate documents from one Couch data base to another: 
+Replicate documents from one Couch database to another: 
 
-_(Set the `-f` flag to display real-time progress of the replication. Set `--all` to also replicate design documents.)_
+_(Set the `-f` flag to display real-time progress of the replication.)_
 
 ```shell
 chtx doc replicate -f medic test1
+```
+
+Replication works between databases on the same Couch instance and also with remote Couch instances. To replicate to/from a remote Couch instance, provide the complete URL (including username/password) to the database instead of just the database name:
+
+```shell
+chtx doc replicate medic https://medic:password@192-168-1-80.local-ip.medicmobile.org:38593/medic
+```
+
+#### Design docs
+
+By default, design documents are not replicated. Set `--all` to also replicate design documents.
+
+#### Replicate by contact type
+
+The replication can also be filtered so only contact docs with the specified type(s) are replicated. This is done by setting the `--contact` (`-c`) option with the desired contact type id. The `--contact` option can be set multiple times to replicate more than one type of contact:
+
+```shell
+chtx doc replicate -c person -c clinic medic test1
 ```
 
 ### Purge
