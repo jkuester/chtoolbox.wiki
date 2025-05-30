@@ -43,6 +43,28 @@ You can include sub-commands, options, and arguments after `--` in the command. 
 npm run local -- monitor
 ```
 
+## Run isolated service
+
+Sometimes it can be useful to directly execute a service function without including the rest of the `Command` framework. You can use the `Effect.runPromise` function to execute an effect-ful function, but you will need to provide the various service dependencies. In WebStorm, you can include code like the following at the root level of your service file and then "Run" the file:
+
+```ts
+await Effect.runPromise(pipe(
+  PurgeService.purgeAll('test1'),
+  Effect.map(Stream.drain),
+  Effect.andThen(Effect.log('Purged all docs')),
+  Effect.provide(PurgeService.Default),
+  Effect.provide(ChtClientService.Default.pipe(
+    Layer.provide(NodeHttpClient.layerWithoutAgent.pipe(
+      Layer.provide(NodeHttpClient.makeAgentLayer({ rejectUnauthorized: false }))
+    ))
+  )),
+  Effect.provide(PouchDBService.Default),
+  Effect.provide(EnvironmentService.Default),
+  Effect.provide(NodeContext.layer),
+  Logger.withMinimumLogLevel(LogLevel.Debug),
+));
+```
+
 ## Unit tests
 
 To execute the tests, run:
