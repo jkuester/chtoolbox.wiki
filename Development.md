@@ -1,6 +1,8 @@
 This project is built on the [Effect](https://effect.website/) framework. New functionality should be implemented with Effect. However, it is not expected that new contributors will be experts with Effect. The moderate size and complexity of this code-base make it a great starting point for learning the framework. All levels of PRs are welcome and the review process can be an opportunity to refine and improve the Effectful nature of the code.
 
-This wiki is not the place for a comprehensive guide to Effect. The [Effect documentation](https://effect.website/docs/introduction) and [API reference](https://effect-ts.github.io/effect/docs/effect) are good places to start. However, here are some specifics that should help orient you to the code-base:
+This wiki is not the place for a comprehensive guide to Effect. The [Effect documentation](https://effect.website/docs/introduction) and [API reference](https://effect-ts.github.io/effect/docs/effect) are good places to start. Also, see [this interactive visual guide](https://effect.kitlangton.com) for an introduction to the basic effect-ful process flow.
+
+ However, here are some specifics that should help orient you to the code-base:
 
 - Implementation code in the `src` directory is written using the [pipeline pattern](https://effect.website/docs/guides/essentials/pipeline). Code in the test directory is written using the [generator pattern](https://effect.website/docs/guides/essentials/using-generators).
     - The primary motivation for this is to provide the opportunity to demonstrate both patterns in the code-base (without confusingly mixing them in the same code).
