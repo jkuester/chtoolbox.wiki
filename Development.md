@@ -52,7 +52,7 @@ Sometimes it can be useful to directly execute a service function without includ
 ```ts
 await Effect.runPromise(pipe(
   PurgeService.purgeAll('test1'),
-  Effect.map(Stream.drain),
+  Effect.flatMap(Stream.runDrain),
   Effect.andThen(Effect.log('Purged all docs')),
   Effect.provide(PurgeService.Default),
   Effect.provide(ChtClientService.Default.pipe(
