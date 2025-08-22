@@ -5,7 +5,7 @@ This wiki is not the place for a comprehensive guide to Effect. The [Effect docu
  However, here are some specifics that should help orient you to the code-base:
 
 - Implementation code in the `src` directory is written using the [pipeline pattern](https://effect.website/docs/guides/essentials/pipeline). Code in the test directory is written using the [generator pattern](https://effect.website/docs/guides/essentials/using-generators).
-    - The primary motivation for this is to provide the opportunity to demonstrate both patterns in the code-base (without confusingly mixing them in the same code).
+    - The primary motivation for this is to demonstrate both patterns in the code-base (without confusingly mixing them in the same code).
     - It is also a natural fit since the pipeline code needs to be more carefully structured while the generator code is a bit more free-form.
 - Dependency injection is achieved using Effect [services](https://effect.website/docs/guides/context-management/services). This allows for proper separation of concerns and testability.
     - Each service produces a `Default` layer that represents the implementation of the service. When the app is run, these layers are injected in the [`src/index.ts`](src/index.ts) file.
@@ -25,24 +25,12 @@ Using recent versions of Node.js and NPM, you can install the project dependenci
 npm ci
 ``` 
 
-## Building the app
+## Lint the app
 
-To build the app run:
-
-```shell
-npm run build-app
-```
-
-When committing changes to the app, make sure to run the build command first. Then include any changes to the files in the `dist` directory in your commit. If you do not include these changes, they will not be reflected for anyone installing the app directly from GitHub. (The app is not rebuilt when globally installing from a git repository.)
-
-## Run command locally
-
-Use the `npm run local` script to execute the app locally (without needing to rebuild it).
-
-You can include sub-commands, options, and arguments after `--` in the command. For example, to run the `monitor` sub-command use:
+Use the following command to run the linting. This will check TypeScript types, esLint, dependencies, etc.
 
 ```shell
-npm run local -- monitor
+npm run lint
 ```
 
 ## Run isolated service
