@@ -126,6 +126,24 @@ Remove a database:
 chtx db rm test1
 ```
 
+Compact a database (but not its views):
+
+```shell
+chtx db compact test1
+```
+
+Compact a database and its views:
+
+```shell
+chtx db compact --all test1
+```
+
+Compact all databases (and views):
+
+```shell
+chtx db compact --all
+```
+
 ## Manage documents
 
 ### Generate
