@@ -11,15 +11,15 @@ _(Note that some features, such as maintaining local CHT instances, require Dock
 To globally install the app run:
 
 ```shell
-npm i -g git+https://github.com/jkuester/chtoolbox.git
+npm i -g chtoolbox
 ```
 
 ### Target specific branch
 
-A particular branch can be installed by running:
+A particular branch can be installed directly from GitHub by running:
 
 ```shell
-npm i -g git+https://github.com/jkuester/chtoolbox.git#<branch>
+npm i -g github:jkuester/chtoolbox#<branch>
 ```
 
 ### Run without installing
@@ -27,7 +27,7 @@ npm i -g git+https://github.com/jkuester/chtoolbox.git#<branch>
 The `npx` command can be used to run one-off chtx commands without installing anything locally:
 
 ```shell
-npx -y git+https://github.com/jkuester/chtoolbox.git --help
+npx -y chtoolbox --help
 ```
 
 ## Upgrade
@@ -35,7 +35,7 @@ npx -y git+https://github.com/jkuester/chtoolbox.git --help
 To upgrade your local installation of CHToolbox to the latest version, simply re-execute the installation command:
 
 ```shell
-npm i -g git+https://github.com/jkuester/chtoolbox.git
+npm i -g chtoolbox
 ```
 
 ## Uninstall
